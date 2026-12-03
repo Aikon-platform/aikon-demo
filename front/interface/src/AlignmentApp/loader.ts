@@ -78,7 +78,6 @@ export async function loadAlignmentResults(
         .filter(([, raw]) => raw !== null);
 
     alignmentState.transformModel = results.transformModel;
-    alignmentState.keepAspectRatio = results.keepAspectRatio;
     alignmentState.images = toAligningImages(
         { ...results, images: loaded.map(([aligned]) => aligned) },
         loaded.map(([, raw]) => raw!),
