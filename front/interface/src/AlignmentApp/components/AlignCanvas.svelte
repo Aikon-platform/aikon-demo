@@ -468,6 +468,7 @@
         right: 0;
         bottom: 0;
         cursor: default;
+        opacity: 0;
     }
 
     .align-canvas.pannable {
