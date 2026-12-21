@@ -109,7 +109,7 @@ export function toAligningImages(
         const fromRef = invertMatrix(transform);
         const toImage = fromRef && multiplyMatrix(fromRef, refTransform);
         const keypoints: Point[] = aligned.keypoints.map((kp, k) => {
-            if (kp) return kp;
+            if (kp && !kp.disabled) return kp;
             const r = refKeypoints[k]!;
             return {
                 ...(toImage ? applyTransform(toImage, r.x, r.y) : r),
