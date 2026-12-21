@@ -32,10 +32,10 @@ APP_URL_FROM_API = ENV.str("APP_URL_FROM_API", default=BASE_URL)
 
 LOGIN_REQUIRED = True
 
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
+# robin-specific setup
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.sqlite3",
+#         "NAME": BASE_DIR / "db.sqlite3",
+#     }
+# }
