@@ -146,18 +146,16 @@
                     >
                         <option value="scale">Uniform Scale</option>
                         <option value="scalexy">Non-Uniform Scale</option>
-                        <option value="scale+rotate">Uniform Scale + Rotate</option>
-                        <option value="scalexy+rotate">Non-Uniform Scale + Rotate</option>
+                        <option value="scale+rotate">
+                            Uniform Scale + Rotate
+                        </option>
+                        <option value="scalexy+rotate">
+                            Non-Uniform Scale + Rotate
+                        </option>
                         <option value="affine">Affine</option>
                         <option value="homographic">Homography</option>
                     </select>
                 </div>
-                <span class="toolbar-hint">
-                    {#if alignmentState.tool === "keypoints"}
-                        Keypoints: click: add / drag · ctrl+click: remove ·
-                        shift+click: disable
-                    {/if}
-                </span>
             </div>
             {#if alignmentState.tool === "transform"}
                 <AlignCanvas {alignmentState} />
@@ -176,6 +174,13 @@
                 style="width: {keypointsWidth}px; flex: 0 0 {keypointsWidth}px;"
             >
                 <AlignKeypoints {alignmentState} target="selected" />
+
+                <span class="toolbar-hint">
+                    {#if alignmentState.tool === "keypoints"}
+                        Keypoints: click: add / drag · ctrl+click: remove ·
+                        shift+click: disable
+                    {/if}
+                </span>
             </div>
         {/if}
     </div>
@@ -242,6 +247,7 @@
         background: var(--bulma-scheme-main, #fff);
         min-width: 200px;
         max-width: 70%;
+        position: relative;
     }
 
     .resize-handle {
@@ -294,13 +300,17 @@
     }
 
     .toolbar-hint {
-        flex: 1 1 auto;
         min-width: 0;
         text-align: right;
         font-size: 0.75rem;
-        color: var(--bulma-text-weak, #666);
+        color: var(--bulma-text-10-invert, #ccc);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        position: absolute;
+        bottom: 0.5rem;
+        right: 0.5rem;
+        text-align: right;
+        pointer-events: none;
     }
 </style>
